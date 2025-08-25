@@ -1,0 +1,133 @@
+/* Reset & theme */
+* { box-sizing: border-box; }
+:root {
+  --bg:#0f0f12; --card:#15161a; --muted:#8a8f98; --text:#e7eaf0;
+  --border:#24262b; --panel:#111317; --accent:#2b5cff;
+}
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--text); text-decoration: none; }
+
+/* Layout helpers */
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.center { display: flex; align-items: center; justify-content: center; }
+.spacer { flex: 1; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 9;
+  display: flex; gap: 12px; align-items: center;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  background: rgba(15,15,18,.8); backdrop-filter: blur(8px);
+}
+.nav .brand { font-weight: 700; font-size: 18px; color: var(--text); }
+.nav .spacer { flex: 1; }
+.account { position: relative; }
+
+.menu {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; min-width: 180px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.menu-item {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: 10px 12px; background: transparent; border: 0; color: var(--text);
+}
+.menu-item:hover { background: #1a1c21; }
+
+/* Controls */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid #2a2d33; background: #1a1c20; color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { background: #202228; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.05); }
+
+.input {
+  background: var(--panel); color: var(--text);
+  border: 1px solid #2a2d33; border-radius: 10px; padding: 8px 10px;
+}
+
+/* Hero card */
+.card.hero {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:16px; background: var(--card); border:1px solid var(--border);
+  border-radius:16px; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  margin-bottom: 12px;
+}
+.hero-title { font-size: 18px; font-weight: 600; }
+.hero-sub { color: var(--muted); }
+
+/* Banner */
+.banner {
+  background: #0b0c10; border: 1px dashed #2a2d33;
+  color: var(--text); padding: 8px 12px; border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* Masonry board (column-count) */
+.board.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 per row on desktop */
+  gap: 12px;
+}
+
+@media (max-width: 1100px){
+  .board.board-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px){
+  .board.board-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Card/tile (supports both .card and .tile) */
+.card, .tile {
+  break-inside: avoid; background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; margin: 0 0 12px; overflow: hidden;
+  display: block; box-shadow: 0 4px 18px rgba(0,0,0,.2);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.card:hover, .tile:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+
+/* Thumbs: prefer IMG poster; fallback VIDEO styled the same */
+.thumb {
+  width: 100%; display: block; background: #0b0c0f;
+  aspect-ratio: 1 / 1; object-fit: cover;
+}
+.card video.thumb, .tile video.thumb {
+  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+}
+
+/* Meta rows */
+.card .meta, .tile-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 10px; color: var(--muted); font-size: 12px;
+}
+.tile-title, .card .title {
+  font-weight: 600; color: var(--text);
+  max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tile-author, .card .author { color: var(--muted); }
+
+/* Generic card (non-grid) */
+.card.simple {
+  padding: 16px; margin-bottom: 12px;
+}
+
+/* Feed footer */
+.feed-footer { text-align: center; color: var(--muted); padding: 16px; }
+
+/* Canvas presentation (studio/player) */
+canvas {
+  display:block; width: 800px; height: 800px;
+  max-width: 95vw; max-height: 95vw;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: #0b0c10;
+}
